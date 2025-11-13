@@ -1,0 +1,1650 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>InternzLearn - IT Training & Internships</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+    <style>
+        :root {
+            --primary: #2c3e50;
+            --secondary: #3498db;
+            --accent: #e74c3c;
+            --light: #ecf0f1;
+            --dark: #2c3e50;
+            --success: #2ecc71;
+            --warning: #f39c12;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background-color: #f9f9f9;
+            color: #333;
+            line-height: 1.6;
+        }
+        
+        header {
+            background-color: var(--primary);
+            color: white;
+            padding: 1rem 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: white;
+            text-decoration: none;
+        }
+        
+        .logo span {
+            color: var(--secondary);
+        }
+        
+        nav ul {
+            display: flex;
+            list-style: none;
+        }
+        
+        nav ul li {
+            margin-left: 1.5rem;
+        }
+        
+        nav ul li a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+        
+        nav ul li a:hover {
+            color: var(--secondary);
+        }
+        
+        .admin-login-btn {
+            background-color: var(--accent);
+            color: white;
+            padding: 0.5rem 1rem;
+            border-radius: 5px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: background-color 0.3s;
+        }
+        
+        .admin-login-btn:hover {
+            background-color: #c0392b;
+        }
+        
+        .hero {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            padding: 5rem 0;
+            text-align: center;
+        }
+        
+        .hero h1 {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+        
+        .hero p {
+            font-size: 1.2rem;
+            max-width: 700px;
+            margin: 0 auto 2rem;
+        }
+        
+        .btn {
+            display: inline-block;
+            background-color: var(--accent);
+            color: white;
+            padding: 0.8rem 1.5rem;
+            border-radius: 5px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: background-color 0.3s;
+            border: none;
+            cursor: pointer;
+        }
+        
+        .btn:hover {
+            background-color: #c0392b;
+        }
+        
+        .btn-secondary {
+            background-color: transparent;
+            border: 2px solid white;
+        }
+        
+        .btn-secondary:hover {
+            background-color: white;
+            color: var(--primary);
+        }
+        
+        .btn-success {
+            background-color: var(--success);
+        }
+        
+        .btn-success:hover {
+            background-color: #27ae60;
+        }
+        
+        section {
+            padding: 4rem 0;
+        }
+        
+        .section-title {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+        
+        .section-title h2 {
+            font-size: 2.5rem;
+            color: var(--primary);
+            margin-bottom: 1rem;
+        }
+        
+        .section-title p {
+            color: #666;
+            max-width: 700px;
+            margin: 0 auto;
+        }
+        
+        .courses {
+            background-color: white;
+        }
+        
+        .course-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+        
+        .course-card {
+            background-color: white;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            transition: transform 0.3s;
+        }
+        
+        .course-card:hover {
+            transform: translateY(-10px);
+        }
+        
+        .course-img {
+            height: 200px;
+            background-color: var(--secondary);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.5rem;
+            font-weight: 700;
+        }
+        
+        .course-content {
+            padding: 1.5rem;
+        }
+        
+        .course-content h3 {
+            margin-bottom: 0.5rem;
+            color: var(--primary);
+        }
+        
+        .course-content p {
+            color: #666;
+            margin-bottom: 1rem;
+        }
+        
+        .about {
+            background-color: var(--light);
+        }
+        
+        .about-content {
+            display: flex;
+            align-items: center;
+            gap: 3rem;
+        }
+        
+        .about-text {
+            flex: 1;
+        }
+        
+        .about-text h2 {
+            font-size: 2.5rem;
+            color: var(--primary);
+            margin-bottom: 1.5rem;
+        }
+        
+        .about-text p {
+            margin-bottom: 1.5rem;
+        }
+        
+        .about-image {
+            flex: 1;
+            background-color: var(--secondary);
+            height: 400px;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.5rem;
+            font-weight: 700;
+        }
+        
+        footer {
+            background-color: var(--dark);
+            color: white;
+            padding: 3rem 0 1rem;
+        }
+        
+        .footer-content {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 2rem;
+        }
+        
+        .footer-logo {
+            font-size: 1.8rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+        }
+        
+        .footer-links h3 {
+            margin-bottom: 1rem;
+            color: var(--secondary);
+        }
+        
+        .footer-links ul {
+            list-style: none;
+        }
+        
+        .footer-links ul li {
+            margin-bottom: 0.5rem;
+        }
+        
+        .footer-links ul li a {
+            color: #ddd;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+        
+        .footer-links ul li a:hover {
+            color: var(--secondary);
+        }
+        
+        .copyright {
+            text-align: center;
+            padding-top: 2rem;
+            border-top: 1px solid #444;
+            color: #aaa;
+        }
+        
+        /* Modal Styles */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0,0,0,0.7);
+            z-index: 1000;
+            overflow-y: auto;
+        }
+        
+        .modal-content {
+            background-color: white;
+            margin: 2rem auto;
+            width: 90%;
+            max-width: 800px;
+            border-radius: 8px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+            animation: modalFade 0.3s;
+        }
+        
+        @keyframes modalFade {
+            from {opacity: 0; transform: translateY(-50px);}
+            to {opacity: 1; transform: translateY(0);}
+        }
+        
+        .modal-header {
+            padding: 1.5rem;
+            background-color: var(--primary);
+            color: white;
+            border-radius: 8px 8px 0 0;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .modal-header h2 {
+            margin: 0;
+        }
+        
+        .close-btn {
+            background: none;
+            border: none;
+            color: white;
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+        
+        .modal-body {
+            padding: 2rem;
+        }
+        
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+        }
+        
+        .form-control {
+            width: 100%;
+            padding: 0.8rem;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            font-size: 1rem;
+        }
+        
+        .form-tabs {
+            display: flex;
+            margin-bottom: 1.5rem;
+            border-bottom: 1px solid #ddd;
+        }
+        
+        .form-tab {
+            padding: 0.8rem 1.5rem;
+            cursor: pointer;
+            border-bottom: 3px solid transparent;
+        }
+        
+        .form-tab.active {
+            border-bottom-color: var(--secondary);
+            font-weight: 600;
+        }
+        
+        .quiz-step {
+            display: none;
+        }
+        
+        .quiz-step.active {
+            display: block;
+        }
+        
+        .question {
+            margin-bottom: 2rem;
+            padding-bottom: 1.5rem;
+            border-bottom: 1px solid #eee;
+        }
+        
+        .question:last-child {
+            border-bottom: none;
+        }
+        
+        .question h3 {
+            margin-bottom: 1rem;
+            color: var(--primary);
+        }
+        
+        .options {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 0.8rem;
+        }
+        
+        .option {
+            display: flex;
+            align-items: center;
+            padding: 0.8rem;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: background-color 0.2s;
+        }
+        
+        .option:hover {
+            background-color: #f5f5f5;
+        }
+        
+        .option.selected {
+            background-color: var(--light);
+            border-color: var(--secondary);
+        }
+        
+        .option input {
+            margin-right: 0.8rem;
+        }
+        
+        .modal-footer {
+            padding: 1.5rem;
+            background-color: #f5f5f5;
+            border-radius: 0 0 8px 8px;
+            display: flex;
+            justify-content: space-between;
+        }
+        
+        .quiz-progress {
+            text-align: center;
+            margin-bottom: 1.5rem;
+            font-weight: 600;
+            color: var(--primary);
+        }
+        
+        .results {
+            text-align: center;
+            padding: 2rem;
+        }
+        
+        .results h3 {
+            margin-bottom: 1rem;
+            color: var(--primary);
+        }
+        
+        .score {
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--secondary);
+            margin: 1rem 0;
+        }
+        
+        .admin-section {
+            background-color: var(--light);
+            padding: 2rem;
+            border-radius: 8px;
+            margin-top: 2rem;
+        }
+        
+        .admin-section h3 {
+            margin-bottom: 1rem;
+            color: var(--primary);
+        }
+        
+        .admin-btn {
+            background-color: var(--accent);
+            color: white;
+            padding: 0.5rem 1rem;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            margin-top: 1rem;
+        }
+        
+        .admin-dashboard {
+            display: none;
+        }
+        
+        .dashboard-header {
+            background-color: var(--primary);
+            color: white;
+            padding: 1rem 0;
+        }
+        
+        .dashboard-content {
+            padding: 2rem 0;
+        }
+        
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+        
+        .stat-card {
+            background-color: white;
+            padding: 1.5rem;
+            border-radius: 8px;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+            text-align: center;
+        }
+        
+        .stat-card h3 {
+            color: var(--primary);
+            margin-bottom: 0.5rem;
+        }
+        
+        .stat-value {
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--secondary);
+        }
+        
+        .data-table {
+            background-color: white;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+        }
+        
+        .table-header {
+            background-color: var(--primary);
+            color: white;
+            padding: 1rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .table-container {
+            overflow-x: auto;
+        }
+        
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+        
+        th, td {
+            padding: 1rem;
+            text-align: left;
+            border-bottom: 1px solid #eee;
+        }
+        
+        th {
+            background-color: #f5f5f5;
+            font-weight: 600;
+        }
+        
+        tr:hover {
+            background-color: #f9f9f9;
+        }
+        
+        .logout-btn {
+            background-color: var(--accent);
+            color: white;
+            padding: 0.5rem 1rem;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+        
+        .admin-link-section {
+            background-color: var(--light);
+            padding: 1.5rem;
+            border-radius: 8px;
+            margin-top: 2rem;
+        }
+        
+        .admin-link-section h3 {
+            margin-bottom: 1rem;
+            color: var(--primary);
+        }
+        
+        .link-container {
+            display: flex;
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+        
+        .link-input {
+            flex: 1;
+            padding: 0.8rem;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            background-color: white;
+        }
+        
+        .copy-btn {
+            background-color: var(--secondary);
+            color: white;
+            border: none;
+            padding: 0 1.5rem;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+        
+        @media (max-width: 768px) {
+            .header-content {
+                flex-direction: column;
+                text-align: center;
+            }
+            
+            nav ul {
+                margin-top: 1rem;
+                justify-content: center;
+            }
+            
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+            
+            .about-content {
+                flex-direction: column;
+            }
+            
+            .footer-content {
+                flex-direction: column;
+                gap: 2rem;
+            }
+            
+            .stats-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .link-container {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Main Website -->
+    <div id="mainWebsite">
+        <!-- Header -->
+        <header>
+            <div class="container">
+                <div class="header-content">
+                    <a href="#" class="logo">Internz<span>Learn</span></a>
+                    <nav>
+                        <ul>
+                            <li><a href="#home">Home</a></li>
+                            <li><a href="#courses">Courses</a></li>
+                            <li><a href="#about">About</a></li>
+                            <li><a href="#contact">Contact</a></li>
+                        </ul>
+                    </nav>
+                    <a href="#" class="admin-login-btn" id="adminLoginBtn">Admin Login</a>
+                </div>
+            </div>
+        </header>
+
+        <!-- Hero Section -->
+        <section class="hero" id="home">
+            <div class="container">
+                <h1>Advance Your IT Career with Expert Training</h1>
+                <p>Join thousands of students who have transformed their careers through our industry-focused IT training programs and internships.</p>
+                <a href="#" class="btn" id="quizBtn">Take Our Quiz</a>
+                <a href="#courses" class="btn btn-secondary">Explore Courses</a>
+            </div>
+        </section>
+
+        <!-- Courses Section -->
+        <section class="courses" id="courses">
+            <div class="container">
+                <div class="section-title">
+                    <h2>Our Popular Courses</h2>
+                    <p>Choose from our wide range of IT courses designed to make you job-ready</p>
+                </div>
+                <div class="course-grid">
+                    <div class="course-card">
+                        <div class="course-img">AI</div>
+                        <div class="course-content">
+                            <h3>Artificial Intelligence</h3>
+                            <p>Master AI concepts, machine learning algorithms, and neural networks to build intelligent systems.</p>
+                            <a href="#" class="btn">Learn More</a>
+                        </div>
+                    </div>
+                    <div class="course-card">
+                        <div class="course-img">DS</div>
+                        <div class="course-content">
+                            <h3>Data Science</h3>
+                            <p>Learn data analysis, visualization, and predictive modeling with Python and R.</p>
+                            <a href="#" class="btn">Learn More</a>
+                        </div>
+                    </div>
+                    <div class="course-card">
+                        <div class="course-img">WD</div>
+                        <div class="course-content">
+                            <h3>Web Development</h3>
+                            <p>Build responsive websites and web applications using HTML, CSS, JavaScript and frameworks.</p>
+                            <a href="#" class="btn">Learn More</a>
+                        </div>
+                    </div>
+                    <div class="course-card">
+                        <div class="course-img">CS</div>
+                        <div class="course-content">
+                            <h3>Cyber Security</h3>
+                            <p>Protect systems and networks from digital attacks with ethical hacking and security protocols.</p>
+                            <a href="#" class="btn">Learn More</a>
+                        </div>
+                    </div>
+                    <div class="course-card">
+                        <div class="course-img">PY</div>
+                        <div class="course-content">
+                            <h3>Python Programming</h3>
+                            <p>From basics to advanced concepts, master one of the most versatile programming languages.</p>
+                            <a href="#" class="btn">Learn More</a>
+                        </div>
+                    </div>
+                    <div class="course-card">
+                        <div class="course-img">IOT</div>
+                        <div class="course-content">
+                            <h3>Internet of Things</h3>
+                            <p>Connect physical devices to the internet and build smart, automated systems.</p>
+                            <a href="#" class="btn">Learn More</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- About Section -->
+        <section class="about" id="about">
+            <div class="container">
+                <div class="about-content">
+                    <div class="about-text">
+                        <h2>About InternzLearn</h2>
+                        <p>InternzLearn is a premier IT training institute dedicated to bridging the gap between academic knowledge and industry requirements. We offer comprehensive training programs in cutting-edge technologies.</p>
+                        <p>Our mission is to empower students and professionals with the skills needed to excel in the rapidly evolving IT industry. With hands-on projects and industry-relevant curriculum, we ensure our students are job-ready.</p>
+                        <p>Join our community of learners and take the first step towards a successful IT career.</p>
+                        <a href="#contact" class="btn">Get In Touch</a>
+                    </div>
+                    <div class="about-image">
+                        InternzLearn Team
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Contact Section -->
+        <section id="contact">
+            <div class="container">
+                <div class="section-title">
+                    <h2>Contact Us</h2>
+                    <p>Have questions? Reach out to our team for more information</p>
+                </div>
+                <div style="text-align: center;">
+                    <p>Email: info@internzlearn.com</p>
+                    <p>Phone: +1 (555) 123-4567</p>
+                    <p>Address: 123 Tech Street, Innovation City, IC 12345</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Footer -->
+        <footer>
+            <div class="container">
+                <div class="footer-content">
+                    <div class="footer-about">
+                        <div class="footer-logo">Internz<span>Learn</span></div>
+                        <p>Transforming IT careers through quality education and hands-on training.</p>
+                    </div>
+                    <div class="footer-links">
+                        <h3>Quick Links</h3>
+                        <ul>
+                            <li><a href="#home">Home</a></li>
+                            <li><a href="#courses">Courses</a></li>
+                            <li><a href="#about">About</a></li>
+                            <li><a href="#contact">Contact</a></li>
+                        </ul>
+                    </div>
+                    <div class="footer-links">
+                        <h3>Courses</h3>
+                        <ul>
+                            <li><a href="#">Artificial Intelligence</a></li>
+                            <li><a href="#">Data Science</a></li>
+                            <li><a href="#">Web Development</a></li>
+                            <li><a href="#">Cyber Security</a></li>
+                        </ul>
+                    </div>
+                    <div class="footer-links">
+                        <h3>Connect</h3>
+                        <ul>
+                            <li><a href="#">Facebook</a></li>
+                            <li><a href="#">Twitter</a></li>
+                            <li><a href="#">LinkedIn</a></li>
+                            <li><a href="#">Instagram</a></li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="copyright">
+                    <p>&copy; 2023 InternzLearn. All rights reserved.</p>
+                </div>
+            </div>
+        </footer>
+    </div>
+
+    <!-- Admin Dashboard -->
+    <div class="admin-dashboard" id="adminDashboard">
+        <div class="dashboard-header">
+            <div class="container">
+                <div class="header-content">
+                    <a href="#" class="logo">Internz<span>Learn</span> Admin</a>
+                    <button class="logout-btn" id="logoutBtn">Logout</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="dashboard-content">
+            <div class="container">
+                <div class="section-title">
+                    <h2>Admin Dashboard</h2>
+                    <p>Manage student data and quiz results</p>
+                </div>
+
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <h3>Total Students</h3>
+                        <div class="stat-value" id="totalStudents">0</div>
+                    </div>
+                    <div class="stat-card">
+                        <h3>Average Score</h3>
+                        <div class="stat-value" id="averageScore">0%</div>
+                    </div>
+                    <div class="stat-card">
+                        <h3>Quiz Attempts</h3>
+                        <div class="stat-value" id="quizAttempts">0</div>
+                    </div>
+                    <div class="stat-card">
+                        <h3>Top Domain</h3>
+                        <div class="stat-value" id="topDomain">-</div>
+                    </div>
+                </div>
+
+                <div class="admin-link-section">
+                    <h3>Admin Access Link</h3>
+                    <p>Share this secure link to access the admin dashboard:</p>
+                    <div class="link-container">
+                        <input type="text" class="link-input" id="adminLink" readonly>
+                        <button class="copy-btn" id="copyLinkBtn">Copy</button>
+                    </div>
+                </div>
+
+                <div class="data-table">
+                    <div class="table-header">
+                        <h3>Student Data</h3>
+                        <button class="btn" id="exportExcelBtn">Export to Excel</button>
+                    </div>
+                    <div class="table-container">
+                        <table id="studentDataTable">
+                            <thead>
+                                <tr>
+                                    <th>Name</th>
+                                    <th>Email</th>
+                                    <th>Phone</th>
+                                    <th>Education</th>
+                                    <th>Department</th>
+                                    <th>Score</th>
+                                    <th>Date</th>
+                                </tr>
+                            </thead>
+                            <tbody id="studentTableBody">
+                                <!-- Student data will be populated here -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Quiz Modal -->
+    <div class="modal" id="quizModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>IT Knowledge Quiz</h2>
+                <button class="close-btn">&times;</button>
+            </div>
+            <div class="modal-body">
+                <!-- Student Information Form -->
+                <div class="quiz-step active" id="step1">
+                    <h3>Student Information</h3>
+                    <p>Please provide your details to begin the quiz</p>
+                    <form id="studentForm">
+                        <div class="form-group">
+                            <label for="name">Full Name</label>
+                            <input type="text" id="name" class="form-control" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="email">Email Address</label>
+                            <input type="email" id="email" class="form-control" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="phone">Phone Number</label>
+                            <input type="tel" id="phone" class="form-control" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="education">Education Qualification</label>
+                            <select id="education" class="form-control" required>
+                                <option value="">Select Education</option>
+                                <option value="High School">High School</option>
+                                <option value="Diploma">Diploma</option>
+                                <option value="Bachelor's Degree">Bachelor's Degree</option>
+                                <option value="Master's Degree">Master's Degree</option>
+                                <option value="PhD">PhD</option>
+                                <option value="Other">Other</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="department">Department</label>
+                            <input type="text" id="department" class="form-control" required>
+                        </div>
+                    </form>
+                </div>
+
+                <!-- Quiz Questions -->
+                <div class="quiz-step" id="step2">
+                    <div class="quiz-progress">Question 1 of 25</div>
+                    <div id="quizQuestions">
+                        <!-- Questions will be inserted here by JavaScript -->
+                    </div>
+                </div>
+
+                <!-- Results -->
+                <div class="quiz-step" id="step3">
+                    <div class="results">
+                        <h3>Quiz Completed!</h3>
+                        <p>Thank you for completing our IT Knowledge Quiz.</p>
+                        <div class="score">Your Score: <span id="scoreValue">0</span>/25</div>
+                        <p>We'll review your results and contact you with personalized course recommendations.</p>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn" id="prevBtn" style="display: none;">Previous</button>
+                <button class="btn" id="nextBtn">Next</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Admin Auth Modal -->
+    <div class="modal" id="adminAuthModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Admin Authentication</h2>
+                <button class="close-btn">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="form-tabs">
+                    <div class="form-tab active" id="loginTab">Login</div>
+                    <div class="form-tab" id="signupTab">Create Admin</div>
+                </div>
+                
+                <form id="adminLoginForm" class="auth-form active">
+                    <div class="form-group">
+                        <label for="adminUsername">Username</label>
+                        <input type="text" id="adminUsername" class="form-control" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="adminPassword">Password</label>
+                        <input type="password" id="adminPassword" class="form-control" required>
+                    </div>
+                    <div class="form-group">
+                        <button type="submit" class="btn" style="width: 100%;">Login</button>
+                    </div>
+                </form>
+                
+                <form id="adminSignupForm" class="auth-form">
+                    <div class="form-group">
+                        <label for="newAdminUsername">Username</label>
+                        <input type="text" id="newAdminUsername" class="form-control" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="newAdminPassword">Password</label>
+                        <input type="password" id="newAdminPassword" class="form-control" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="confirmAdminPassword">Confirm Password</label>
+                        <input type="password" id="confirmAdminPassword" class="form-control" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="adminSecretKey">Secret Key</label>
+                        <input type="password" id="adminSecretKey" class="form-control" required>
+                        <small>Contact system administrator for the secret key</small>
+                    </div>
+                    <div class="form-group">
+                        <button type="submit" class="btn btn-success" style="width: 100%;">Create Admin Account</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Quiz Questions Data
+        const quizQuestions = [
+            // Data Science & Machine Learning
+            {
+                question: "Which term refers to the process of converting raw data into a clean, usable format for analysis?",
+                options: ["Feature Engineering", "Model Training", "Data Cleansing", "Data Visualization"],
+                correct: 2,
+                domain: "Data Science"
+            },
+            {
+                question: "Which type of machine learning algorithm relies on labeled training data?",
+                options: ["Unsupervised Learning", "Reinforcement Learning", "Supervised Learning", "Deep Learning"],
+                correct: 2,
+                domain: "Data Science"
+            },
+            {
+                question: "What is the main purpose of a Confusion Matrix in classification problems?",
+                options: ["Calculate mean", "Visualize distributions", "Evaluate model performance", "Filter outliers"],
+                correct: 2,
+                domain: "Data Science"
+            },
+            {
+                question: "In statistical analysis, what is a measure of how far apart numbers are in a data set?",
+                options: ["Mean", "Median", "Variance", "Mode"],
+                correct: 2,
+                domain: "Data Science"
+            },
+            {
+                question: "Which Python library is most suitable for numerical computation, especially with arrays and matrices?",
+                options: ["Pandas", "Matplotlib", "NumPy", "Scikit-learn"],
+                correct: 2,
+                domain: "Data Science"
+            },
+            // Artificial Intelligence
+            {
+                question: "A Neural Network with more than three layers (input, output, and one hidden layer) is generally referred to as what?",
+                options: ["Shallow Net", "Multi-layer Perceptron", "Deep Learning", "Recurrent Network"],
+                correct: 2,
+                domain: "Artificial Intelligence"
+            },
+            {
+                question: "Which field of AI focuses on enabling machines to read, understand, and generate human language?",
+                options: ["Computer Vision", "Robotics", "Natural Language Processing (NLP)", "Predictive Modeling"],
+                correct: 2,
+                domain: "Artificial Intelligence"
+            },
+            {
+                question: "The Turing Test is designed to assess a machine's ability to exhibit which quality?",
+                options: ["Speed", "Accuracy", "Intelligence", "Memory"],
+                correct: 2,
+                domain: "Artificial Intelligence"
+            },
+            {
+                question: "Which of the following is a common activation function used in the hidden layers of a neural network?",
+                options: ["Sigmoid", "Mean Squared Error", "R-squared", "Linear Regression"],
+                correct: 0,
+                domain: "Artificial Intelligence"
+            },
+            {
+                question: "An AI system that only responds to a fixed set of commands and has no memory of past interactions is an example of what?",
+                options: ["General AI", "Narrow AI", "Supervised AI", "Deep AI"],
+                correct: 1,
+                domain: "Artificial Intelligence"
+            },
+            // Web Development
+            {
+                question: "What technology is used to define the structure and content of a web page?",
+                options: ["CSS", "JavaScript", "PHP", "HTML"],
+                correct: 3,
+                domain: "Web Development"
+            },
+            {
+                question: "Which programming language adds interactivity and dynamic behavior to a website?",
+                options: ["Python", "Ruby", "Java", "JavaScript"],
+                correct: 3,
+                domain: "Web Development"
+            },
+            {
+                question: "What does 'responsive design' primarily aim to achieve?",
+                options: ["Faster loading speeds", "Better search ranking", "Optimal viewing across devices", "Enhanced security"],
+                correct: 2,
+                domain: "Web Development"
+            },
+            {
+                question: "Which HTTP method is typically used to request data from a specified resource?",
+                options: ["POST", "PUT", "GET", "DELETE"],
+                correct: 2,
+                domain: "Web Development"
+            },
+            {
+                question: "Which of the following is a popular JavaScript framework used for building user interfaces?",
+                options: ["Django", "Flask", "React", "Laravel"],
+                correct: 2,
+                domain: "Web Development"
+            },
+            // Cyber Security
+            {
+                question: "What is a common technique where an attacker sends a high volume of traffic to crash a target server?",
+                options: ["Phishing", "Malware", "Man-in-the-Middle", "Denial of Service (DoS)"],
+                correct: 3,
+                domain: "Cyber Security"
+            },
+            {
+                question: "Which security principle requires users to be granted only the minimum access rights necessary to perform their job?",
+                options: ["Multi-Factor Authentication", "Principle of Least Privilege", "Zero Trust", "Data Encryption"],
+                correct: 1,
+                domain: "Cyber Security"
+            },
+            {
+                question: "What is the process of converting plaintext into an unreadable format to prevent unauthorized access?",
+                options: ["Hashing", "Steganography", "Encryption", "Tokenization"],
+                correct: 2,
+                domain: "Cyber Security"
+            },
+            {
+                question: "What is a 'Zero-Day' vulnerability?",
+                options: ["A known bug with a patch available", "A vulnerability that is actively being exploited for 24 hours", "A vulnerability unknown to the software vendor", "A patch applied immediately upon release"],
+                correct: 2,
+                domain: "Cyber Security"
+            },
+            {
+                question: "Which of the following is a common method for validating a user's identity beyond a password?",
+                options: ["VPN", "Firewall", "Two-Factor Authentication", "Intrusion Detection System"],
+                correct: 2,
+                domain: "Cyber Security"
+            },
+            // Python
+            {
+                question: "What is the primary use of the pip command in Python?",
+                options: ["Running scripts", "Installing packages", "Debugging code", "Creating virtual environments"],
+                correct: 1,
+                domain: "Python"
+            },
+            {
+                question: "Which of these data types is ordered, immutable, and allows duplicate members?",
+                options: ["List", "Set", "Dictionary", "Tuple"],
+                correct: 3,
+                domain: "Python"
+            },
+            {
+                question: "In Python, what keyword is used to start defining a function?",
+                options: ["func", "define", "function", "def"],
+                correct: 3,
+                domain: "Python"
+            },
+            {
+                question: "What is the term for a Python file containing function definitions and statements?",
+                options: ["Class", "Module", "Script", "Package"],
+                correct: 1,
+                domain: "Python"
+            },
+            {
+                question: "Which Python structure is best suited for storing key-value pairs?",
+                options: ["List", "Tuple", "Set", "Dictionary"],
+                correct: 3,
+                domain: "Python"
+            }
+        ];
+
+        // DOM Elements
+        const quizBtn = document.getElementById('quizBtn');
+        const quizModal = document.getElementById('quizModal');
+        const adminLoginBtn = document.getElementById('adminLoginBtn');
+        const adminAuthModal = document.getElementById('adminAuthModal');
+        const adminDashboard = document.getElementById('adminDashboard');
+        const mainWebsite = document.getElementById('mainWebsite');
+        const logoutBtn = document.getElementById('logoutBtn');
+        const closeBtns = document.querySelectorAll('.close-btn');
+        const prevBtn = document.getElementById('prevBtn');
+        const nextBtn = document.getElementById('nextBtn');
+        const steps = document.querySelectorAll('.quiz-step');
+        const quizQuestionsContainer = document.getElementById('quizQuestions');
+        const studentForm = document.getElementById('studentForm');
+        const adminLoginForm = document.getElementById('adminLoginForm');
+        const adminSignupForm = document.getElementById('adminSignupForm');
+        const scoreValue = document.getElementById('scoreValue');
+        const exportExcelBtn = document.getElementById('exportExcelBtn');
+        const studentTableBody = document.getElementById('studentTableBody');
+        const totalStudents = document.getElementById('totalStudents');
+        const averageScore = document.getElementById('averageScore');
+        const quizAttempts = document.getElementById('quizAttempts');
+        const topDomain = document.getElementById('topDomain');
+        const loginTab = document.getElementById('loginTab');
+        const signupTab = document.getElementById('signupTab');
+        const adminLink = document.getElementById('adminLink');
+        const copyLinkBtn = document.getElementById('copyLinkBtn');
+
+        // Quiz State
+        let currentStep = 0;
+        let userAnswers = new Array(quizQuestions.length).fill(null);
+        let studentData = {};
+
+        // Admin System
+        const ADMIN_SECRET_KEY = "INTERNZLEARN2023"; // In production, this should be more secure
+        let adminAccounts = JSON.parse(localStorage.getItem('internzlearn_admin_accounts')) || [];
+        let currentAdmin = null;
+
+        // Student Data Storage
+        let allStudentData = JSON.parse(localStorage.getItem('internzlearn_student_data')) || [];
+
+        // Generate Admin Link
+        function generateAdminLink() {
+            const currentUrl = window.location.href.split('?')[0];
+            return `${currentUrl}?admin=true`;
+        }
+
+        // Check if admin access is requested via URL
+        function checkAdminAccess() {
+            const urlParams = new URLSearchParams(window.location.search);
+            if (urlParams.get('admin') === 'true') {
+                openAdminAuthModal();
+            }
+        }
+
+        // Initialize
+        function init() {
+            // Set admin link
+            adminLink.value = generateAdminLink();
+            
+            // Check for admin access in URL
+            checkAdminAccess();
+        }
+
+        // Event Listeners
+        quizBtn.addEventListener('click', openQuizModal);
+        adminLoginBtn.addEventListener('click', openAdminAuthModal);
+        logoutBtn.addEventListener('click', logoutAdmin);
+        closeBtns.forEach(btn => btn.addEventListener('click', closeAllModals));
+        prevBtn.addEventListener('click', goToPrevStep);
+        nextBtn.addEventListener('click', goToNextStep);
+        adminLoginForm.addEventListener('submit', loginAdmin);
+        adminSignupForm.addEventListener('submit', signupAdmin);
+        exportExcelBtn.addEventListener('click', exportToExcel);
+        copyLinkBtn.addEventListener('click', copyAdminLink);
+        loginTab.addEventListener('click', () => switchAuthTab('login'));
+        signupTab.addEventListener('click', () => switchAuthTab('signup'));
+
+        // Open Quiz Modal
+        function openQuizModal() {
+            quizModal.style.display = 'block';
+            resetQuiz();
+        }
+
+        // Open Admin Auth Modal
+        function openAdminAuthModal() {
+            adminAuthModal.style.display = 'block';
+            switchAuthTab('login');
+        }
+
+        // Close All Modals
+        function closeAllModals() {
+            quizModal.style.display = 'none';
+            adminAuthModal.style.display = 'none';
+        }
+
+        // Switch between login and signup tabs
+        function switchAuthTab(tab) {
+            // Update tabs
+            loginTab.classList.toggle('active', tab === 'login');
+            signupTab.classList.toggle('active', tab === 'signup');
+            
+            // Update forms
+            document.querySelectorAll('.auth-form').forEach(form => {
+                form.classList.remove('active');
+            });
+            
+            if (tab === 'login') {
+                adminLoginForm.classList.add('active');
+            } else {
+                adminSignupForm.classList.add('active');
+            }
+        }
+
+        // Reset Quiz
+        function resetQuiz() {
+            currentStep = 0;
+            userAnswers = new Array(quizQuestions.length).fill(null);
+            studentData = {};
+            updateStepDisplay();
+        }
+
+        // Update Step Display
+        function updateStepDisplay() {
+            // Hide all steps
+            steps.forEach(step => step.classList.remove('active'));
+            
+            // Show current step
+            steps[currentStep].classList.add('active');
+            
+            // Update button visibility
+            prevBtn.style.display = currentStep === 0 ? 'none' : 'block';
+            
+            if (currentStep === 0) {
+                nextBtn.textContent = 'Start Quiz';
+            } else if (currentStep === 1) {
+                nextBtn.textContent = 'Submit Quiz';
+                renderQuestions();
+            } else if (currentStep === 2) {
+                nextBtn.textContent = 'Close';
+                calculateScore();
+            }
+        }
+
+        // Go to Previous Step
+        function goToPrevStep() {
+            if (currentStep > 0) {
+                currentStep--;
+                updateStepDisplay();
+            }
+        }
+
+        // Go to Next Step
+        function goToNextStep() {
+            if (currentStep === 0) {
+                // Validate student form
+                if (!validateStudentForm()) {
+                    alert('Please fill in all required fields');
+                    return;
+                }
+                
+                // Save student data
+                saveStudentData();
+                currentStep++;
+            } else if (currentStep === 1) {
+                // Check if all questions are answered
+                if (userAnswers.includes(null)) {
+                    alert('Please answer all questions before submitting');
+                    return;
+                }
+                
+                currentStep++;
+            } else if (currentStep === 2) {
+                closeAllModals();
+                return;
+            }
+            
+            updateStepDisplay();
+        }
+
+        // Validate Student Form
+        function validateStudentForm() {
+            const name = document.getElementById('name').value;
+            const email = document.getElementById('email').value;
+            const phone = document.getElementById('phone').value;
+            const education = document.getElementById('education').value;
+            const department = document.getElementById('department').value;
+            
+            return name && email && phone && education && department;
+        }
+
+        // Save Student Data
+        function saveStudentData() {
+            studentData = {
+                name: document.getElementById('name').value,
+                email: document.getElementById('email').value,
+                phone: document.getElementById('phone').value,
+                education: document.getElementById('education').value,
+                department: document.getElementById('department').value,
+                timestamp: new Date().toISOString()
+            };
+        }
+
+        // Render Questions
+        function renderQuestions() {
+            quizQuestionsContainer.innerHTML = '';
+            
+            quizQuestions.forEach((question, index) => {
+                const questionElement = document.createElement('div');
+                questionElement.className = 'question';
+                
+                const questionTitle = document.createElement('h3');
+                questionTitle.textContent = `Q${index + 1}: ${question.question}`;
+                questionElement.appendChild(questionTitle);
+                
+                const optionsContainer = document.createElement('div');
+                optionsContainer.className = 'options';
+                
+                question.options.forEach((option, optionIndex) => {
+                    const optionElement = document.createElement('div');
+                    optionElement.className = 'option';
+                    if (userAnswers[index] === optionIndex) {
+                        optionElement.classList.add('selected');
+                    }
+                    
+                    const radioInput = document.createElement('input');
+                    radioInput.type = 'radio';
+                    radioInput.name = `question-${index}`;
+                    radioInput.value = optionIndex;
+                    radioInput.checked = userAnswers[index] === optionIndex;
+                    
+                    radioInput.addEventListener('change', () => {
+                        userAnswers[index] = optionIndex;
+                        renderQuestions(); // Re-render to update selected state
+                    });
+                    
+                    const optionLabel = document.createElement('label');
+                    optionLabel.textContent = option;
+                    
+                    optionElement.appendChild(radioInput);
+                    optionElement.appendChild(optionLabel);
+                    optionsContainer.appendChild(optionElement);
+                });
+                
+                questionElement.appendChild(optionsContainer);
+                quizQuestionsContainer.appendChild(questionElement);
+            });
+            
+            // Update progress
+            document.querySelector('.quiz-progress').textContent = `Question 1 of ${quizQuestions.length}`;
+        }
+
+        // Calculate Score
+        function calculateScore() {
+            let score = 0;
+            let domainScores = {};
+            
+            quizQuestions.forEach((question, index) => {
+                if (userAnswers[index] === question.correct) {
+                    score++;
+                    
+                    // Track domain scores
+                    if (!domainScores[question.domain]) {
+                        domainScores[question.domain] = 0;
+                    }
+                    domainScores[question.domain]++;
+                }
+            });
+            
+            scoreValue.textContent = score;
+            
+            // Save results with student data
+            studentData.score = score;
+            studentData.answers = userAnswers;
+            studentData.domainScores = domainScores;
+            
+            // Save to localStorage (in a real app, this would be sent to a server)
+            allStudentData.push(studentData);
+            localStorage.setItem('internzlearn_student_data', JSON.stringify(allStudentData));
+        }
+
+        // Login Admin
+        function loginAdmin(e) {
+            e.preventDefault();
+            
+            const username = document.getElementById('adminUsername').value;
+            const password = document.getElementById('adminPassword').value;
+            
+            // Find admin account
+            const adminAccount = adminAccounts.find(account => 
+                account.username === username && account.password === password
+            );
+            
+            if (adminAccount) {
+                // Login successful
+                currentAdmin = adminAccount;
+                mainWebsite.style.display = 'none';
+                adminDashboard.style.display = 'block';
+                closeAllModals();
+                
+                // Load student data
+                loadStudentData();
+            } else {
+                alert('Invalid username or password.');
+            }
+        }
+
+        // Signup Admin
+        function signupAdmin(e) {
+            e.preventDefault();
+            
+            const username = document.getElementById('newAdminUsername').value;
+            const password = document.getElementById('newAdminPassword').value;
+            const confirmPassword = document.getElementById('confirmAdminPassword').value;
+            const secretKey = document.getElementById('adminSecretKey').value;
+            
+            // Validate inputs
+            if (password !== confirmPassword) {
+                alert('Passwords do not match');
+                return;
+            }
+            
+            if (secretKey !== ADMIN_SECRET_KEY) {
+                alert('Invalid secret key');
+                return;
+            }
+            
+            // Check if admin already exists
+            if (adminAccounts.find(account => account.username === username)) {
+                alert('Admin account with this username already exists');
+                return;
+            }
+            
+            // Create new admin account
+            const newAdmin = {
+                username: username,
+                password: password,
+                createdAt: new Date().toISOString()
+            };
+            
+            adminAccounts.push(newAdmin);
+            localStorage.setItem('internzlearn_admin_accounts', JSON.stringify(adminAccounts));
+            
+            alert('Admin account created successfully! You can now login.');
+            switchAuthTab('login');
+            
+            // Clear form
+            adminSignupForm.reset();
+        }
+
+        // Logout Admin
+        function logoutAdmin() {
+            currentAdmin = null;
+            adminDashboard.style.display = 'none';
+            mainWebsite.style.display = 'block';
+        }
+
+        // Load Student Data
+        function loadStudentData() {
+            studentTableBody.innerHTML = '';
+            
+            if (allStudentData.length === 0) {
+                studentTableBody.innerHTML = '<tr><td colspan="7" style="text-align: center;">No student data available</td></tr>';
+                return;
+            }
+            
+            let totalScore = 0;
+            let domainCounts = {};
+            
+            allStudentData.forEach(student => {
+                const row = document.createElement('tr');
+                
+                row.innerHTML = `
+                    <td>${student.name}</td>
+                    <td>${student.email}</td>
+                    <td>${student.phone}</td>
+                    <td>${student.education}</td>
+                    <td>${student.department}</td>
+                    <td>${student.score}/25</td>
+                    <td>${new Date(student.timestamp).toLocaleDateString()}</td>
+                `;
+                
+                studentTableBody.appendChild(row);
+                
+                // Calculate stats
+                totalScore += student.score;
+                
+                // Count domains
+                if (student.domainScores) {
+                    Object.keys(student.domainScores).forEach(domain => {
+                        if (!domainCounts[domain]) {
+                            domainCounts[domain] = 0;
+                        }
+                        domainCounts[domain]++;
+                    });
+                }
+            });
+            
+            // Update stats
+            totalStudents.textContent = allStudentData.length;
+            averageScore.textContent = `${Math.round(totalScore / allStudentData.length)}%`;
+            quizAttempts.textContent = allStudentData.length;
+            
+            // Find top domain
+            let topDomainName = '-';
+            let maxCount = 0;
+            Object.keys(domainCounts).forEach(domain => {
+                if (domainCounts[domain] > maxCount) {
+                    maxCount = domainCounts[domain];
+                    topDomainName = domain;
+                }
+            });
+            topDomain.textContent = topDomainName;
+        }
+
+        // Export to Excel
+        function exportToExcel() {
+            if (allStudentData.length === 0) {
+                alert('No data to export');
+                return;
+            }
+            
+            // Prepare data for Excel
+            const excelData = [
+                ['Name', 'Email', 'Phone', 'Education', 'Department', 'Score', 'Date']
+            ];
+            
+            allStudentData.forEach(student => {
+                excelData.push([
+                    student.name,
+                    student.email,
+                    student.phone,
+                    student.education,
+                    student.department,
+                    student.score,
+                    new Date(student.timestamp).toLocaleDateString()
+                ]);
+            });
+            
+            // Create worksheet
+            const ws = XLSX.utils.aoa_to_sheet(excelData);
+            
+            // Create workbook
+            const wb = XLSX.utils.book_new();
+            XLSX.utils.book_append_sheet(wb, ws, 'Student Data');
+            
+            // Export to file
+            XLSX.writeFile(wb, 'InternzLearn_Student_Data.xlsx');
+        }
+
+        // Copy Admin Link
+        function copyAdminLink() {
+            adminLink.select();
+            document.execCommand('copy');
+            alert('Admin link copied to clipboard!');
+        }
+
+        // Close modal when clicking outside
+        window.addEventListener('click', (e) => {
+            if (e.target === quizModal || e.target === adminAuthModal) {
+                closeAllModals();
+            }
+        });
+
+        // Initialize the application
+        init();
+    </script>
+</body>
+</html>
